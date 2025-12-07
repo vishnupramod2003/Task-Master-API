@@ -15,7 +15,9 @@ class ListSerializer(serializers.ModelSerializer):
 
 class BoardSerializer(serializers.ModelSerializer):
     lists = ListSerializer(many=True, read_only=True)
+    owner = serializers.ReadOnlyField(source='owner.username')
 
     class Meta:
         model = Board
         fields = ['id', 'name', 'description', 'owner', 'lists']
+        read_only_fields = ['owner']
